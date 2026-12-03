@@ -1,0 +1,5 @@
+# Support Vector Machines (SVM)
+
+The `SVM` component provides scalable parallel Support Vector Machine classification, hyperparameter optimization (grid search and cross-validation), and parallel dataset loaders.
+
+<A HREF="PETSC_DOC_OUT_ROOT_PLACEHOLDER/src/tutorials/index.html">Examples</A><BR>

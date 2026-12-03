@@ -1,1 +1,1 @@
-make alldoc LOC=${PERMON_SVM_DIR}
+make docs

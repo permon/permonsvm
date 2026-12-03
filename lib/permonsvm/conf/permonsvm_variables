@@ -1,5 +1,30 @@
 # -*- mode: makefile -*-
 
+_permonsvm_nonhelp_goals := $(if $(MAKECMDGOALS),$(filter-out help help-%,$(MAKECMDGOALS)),all)
+
+define _permonsvm_nl
+
+
+endef
+define _permonsvm_error
+$(eval _h := $(shell printf '\033[1;31m'))$(eval _n := $(shell printf '\033[0;39m\033[0;49m'))$(error $(_permonsvm_nl)$(_h)*************************ERROR**************************************$(_permonsvm_nl)$1$(_permonsvm_nl)********************************************************************$(_n))
+endef
+
+ifneq ($(_permonsvm_nonhelp_goals),)
+  ifeq ($(strip $(PERMON_DIR)),)
+    $(call _permonsvm_error,PERMON_DIR not specified!)
+  endif
+  ifeq ($(wildcard $(PERMON_DIR)/lib/permon/conf/permon_rules),)
+    $(call _permonsvm_error,Incorrect PERMON_DIR specified: $(PERMON_DIR)!$(_permonsvm_nl)File $(PERMON_DIR)/lib/permon/conf/permon_rules does not exist.)
+  endif
+  ifeq ($(strip $(PERMON_SVM_DIR)),)
+    $(call _permonsvm_error,PERMON_SVM_DIR not specified!)
+  endif
+  ifeq ($(wildcard $(PERMON_SVM_DIR)/include/permonsvm.h),)
+    $(call _permonsvm_error,Incorrect PERMON_SVM_DIR specified: $(PERMON_SVM_DIR)!$(_permonsvm_nl)File $(PERMON_SVM_DIR)/include/permonsvm.h does not exist.)
+  endif
+endif
+
 -include ${PERMON_DIR}/lib/permon/conf/permon_variables
 
 PERMON_MAIN_HEADER          = include/permonsys.h
@@ -26,3 +51,4 @@ PERMON_SVM_ERRLOG       ?= ${PERMON_PKG_LIB_DIR}/permonsvm/conf/error.log
 #  Escape codes to change the text color on xterms and terminals
 PETSC_TEXT_HILIGHT ?= "\033[1;31m"
 PETSC_TEXT_NORMAL ?= "\033[0;39m\033[0;49m"
+OMAKE ?= $(MAKE)
