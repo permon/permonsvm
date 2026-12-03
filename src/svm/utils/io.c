@@ -396,6 +396,8 @@ PetscErrorCode DatasetLoad_Binary(Mat Xt, Vec y, PetscViewer v)
 + Xt - matrix of samples
 - y - known labels of samples
 
+  Level: intermediate
+
 .seealso SVM
 @*/
 PetscErrorCode PetscViewerLoadSVMDataset(Mat Xt, Vec y, PetscViewer v)

@@ -454,6 +454,8 @@ PetscErrorCode SVMGetNfolds(SVM svm, PetscInt *nfolds)
 + svm - SVM context
 - type - penalty type
 
+  Level: beginner
+
 .seealso SVMSetC(), SVMSetCp(), SVMSetCn(), SVM
 @*/
 PetscErrorCode SVMSetPenaltyType(SVM svm, PetscInt type)
@@ -480,6 +482,8 @@ PetscErrorCode SVMSetPenaltyType(SVM svm, PetscInt type)
 
   Output Parameter:
 . type - penalty type
+
+  Level: beginner
 
 .seealso SVMSetC(), SVMSetCp(), SVMSetCn(), SVM
 @*/
@@ -1186,7 +1190,7 @@ PetscErrorCode SVMSetOptionsPrefix(SVM svm, const char prefix[])
   Level: developer
 
 .seealso SVMSetOptionsPrefix(), SVMGetOptionsPrefix(), SVM, QPS
-*/
+@*/
 PetscErrorCode SVMAppendOptionsPrefix(SVM svm, const char prefix[])
 {
   PetscFunctionBegin;
