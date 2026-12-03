@@ -11,6 +11,8 @@ include lib/permonsvm/conf/permonsvm_variables
 include lib/permonsvm/conf/permonsvm_rules
 include lib/permonsvm/conf/permonsvm_test
 
+OMAKE_SELF = $(OMAKE) -f makefile
+
 
 permonsvmfile:  ${PERMON_SVM_DIR}/${PETSC_ARCH}/bin/permonsvmfile
 
@@ -45,4 +47,10 @@ chk_permon_dir:
 	  echo "Note: You need to use / to separate directories, not \\"; \
           printf "********************************************************************"${PETSC_TEXT_NORMAL}"\n"; \
 	  false; fi
+
+.PHONY: ALL all permonsvmfile cleanbin clean
+
+# redirects for gmakefile targets from older version of gmake
+% :
+	+@$(OMAKE) -f gmakefile --no-print-directory $@
 

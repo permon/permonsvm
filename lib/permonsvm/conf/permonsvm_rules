@@ -2,6 +2,8 @@
 
 #
 # Basic targets to build PERMONSVM library
+.PHONY: permonsvm-all permonsvm-all-local permonsvm_chk_all chk_permon_dir_private permonsvm_info
+
 permonsvm-all: permonsvm_chk_all
 	@mkdir -p ./${PETSC_ARCH}/lib/permonsvm/conf
 	${OMAKE_PRINTDIR} PETSC_ARCH=${PETSC_ARCH} PETSC_DIR=${PETSC_DIR} PERMON_SVM_DIR=${PERMON_SVM_DIR} PERMON_PKG_DIR=${PERMON_PKG_DIR} permonsvm-all-local 2>&1 | tee ${PERMON_SVM_LOG};
@@ -17,7 +19,7 @@ permonsvm-all: permonsvm_chk_all
  echo "=========================================" | tee -a ${PERMON_SVM_LOG}; \
 	 fi
 
-permonsvm-all-local: permonsvm_info permon_libs
+permonsvm-all-local: permonsvm_info libs_permon
 
 permonsvm_chk_all: chk_permon_dir_private chk_permon_pkg_dir chk_permon_petsc_dir chklib_dir
 
@@ -62,11 +64,6 @@ permonsvm_info:
 	-@echo "------------------------------------------"
 	-@echo "Using MAKEFLAGS: -j$(MAKE_NP) -l$(MAKE_LOAD) $(MAKEFLAGS)"
 	-@echo "=========================================="
-
-# Check that source code does not violate basic PETSc coding standards
-checkbadsource: checkbadSource
-
-checkbadSource: chk_permon_dir_private
 
 # include PERMON rules at the end only if rules and petscrules files exist
 # - this is checked by the chk_permon_petsc_dir rule
